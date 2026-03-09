@@ -6,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: Test@123
       MYSQL_DATABASE: bankappdb
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
@@ -29,7 +29,7 @@ services:
       - bankapp-net
 
   bankapp:
-    build: .
+    image: sid2op/ai-bankapp:latest
     container_name: bankapp
     ports:
       - "8080:8080"
